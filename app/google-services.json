@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "855109496159",
+    "project_id": "campuslostandfound-ac1c3",
+    "storage_bucket": "campuslostandfound-ac1c3.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:855109496159:android:e70cef09e06b1d2a90daea",
+        "android_client_info": {
+          "package_name": "com.mobappdev.campuslostandfound"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC3YzeOM2yNi8fc72epbVOLZfRGI6H7z6c"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
