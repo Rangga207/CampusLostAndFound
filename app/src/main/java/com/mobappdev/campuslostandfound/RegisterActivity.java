@@ -42,7 +42,6 @@ public class RegisterActivity extends AppCompatActivity {
     private FirebaseAuth mAuth;
     private FirebaseFirestore db;
 
-    // Requested list of majors
     private static final String[] MAJORS = new String[]{
             "Informatics",
             "Management",
@@ -82,7 +81,7 @@ public class RegisterActivity extends AppCompatActivity {
         tvLoginLink = findViewById(R.id.tvLoginLink);
     }
 
-    private void setupMajorDropdown() {
+    private void setupMajorDropdown() { //make it dropdown
         ArrayAdapter<String> adapter = new ArrayAdapter<>(
                 this,
                 android.R.layout.simple_dropdown_item_1line,
@@ -140,7 +139,7 @@ public class RegisterActivity extends AppCompatActivity {
             return;
         }
 
-        if (TextUtils.isEmpty(password) || password.length() < 6) {
+        if (TextUtils.isEmpty(password) || password.length() < 6) { //firebase pw minimum is 6
             etPassword.setError("Password must be at least 6 characters");
             etPassword.requestFocus();
             return;
@@ -159,7 +158,7 @@ public class RegisterActivity extends AppCompatActivity {
 
         showLoading(true);
 
-        // Firebase Auth Create User
+        //firebase Auth Create User then returns a UID
         mAuth.createUserWithEmailAndPassword(email, password)
                 .addOnCompleteListener(this, task -> {
                     if (task.isSuccessful()) {
@@ -176,6 +175,7 @@ public class RegisterActivity extends AppCompatActivity {
                         Log.e(TAG, "Registration Auth Error", exception);
                         showLoading(false);
 
+                        //exception if the email already exist
                         if (exception instanceof FirebaseAuthUserCollisionException) {
                             FirebaseUser currentUser = mAuth.getCurrentUser();
                             if (currentUser != null && email.equalsIgnoreCase(currentUser.getEmail())) {

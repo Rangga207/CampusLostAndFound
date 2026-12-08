@@ -13,13 +13,13 @@ public class Item {
     private String location;
     private Timestamp reportDate;
     private String imageUrl;
-    private String reportType; // LOST or FOUND
-    private String status;     // ACTIVE, CLAIMED, RETURNED, CLOSED
+    private String reportType;
+    private String status;
     private Timestamp createdAt;
     private Timestamp updatedAt;
 
     public Item() {
-        // Default constructor for Firestore
+        // Firestore needs to reads data from cloud
     }
 
     public Item(String itemId, String userId, String reporterName, String reporterEmail,

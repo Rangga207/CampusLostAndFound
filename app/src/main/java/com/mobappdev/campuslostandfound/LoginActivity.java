@@ -23,7 +23,7 @@ public class LoginActivity extends AppCompatActivity {
 
     private static final String TAG = "LoginActivity";
 
-    // Single Constant for University Email Domain
+    // make sure the user use University Email Domain
     public static final String UNIVERSITY_EMAIL_DOMAIN = "@student.president.ac.id";
 
     private TextInputEditText etLoginEmail, etLoginPassword;
@@ -40,7 +40,7 @@ public class LoginActivity extends AppCompatActivity {
 
         mAuth = FirebaseAuth.getInstance();
 
-        // Session check: If user is already logged in, redirect to Dashboard directly
+        // To check the session, if user is already logged in, directly go to Dashboard
         FirebaseUser currentUser = mAuth.getCurrentUser();
         if (currentUser != null) {
             navigateToDashboard();
@@ -52,6 +52,7 @@ public class LoginActivity extends AppCompatActivity {
     }
 
     private void initViews() {
+        //finds every box and button from the XML by its ID
         etLoginEmail = findViewById(R.id.etLoginEmail);
         etLoginPassword = findViewById(R.id.etLoginPassword);
         btnLogin = findViewById(R.id.btnLogin);
@@ -72,25 +73,28 @@ public class LoginActivity extends AppCompatActivity {
         String email = etLoginEmail.getText() != null ? etLoginEmail.getText().toString().trim() : "";
         String password = etLoginPassword.getText() != null ? etLoginPassword.getText().toString() : "";
 
+        //make sure the pattern is actually email form or not empty
         if (TextUtils.isEmpty(email) || !Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
             etLoginEmail.setError("Valid university email is required");
-            etLoginEmail.requestFocus();
+            etLoginEmail.requestFocus(); //moves the cursor to the error box
             return;
         }
 
+        //make sure the user input university email
         if (!email.toLowerCase(Locale.ROOT).endsWith(UNIVERSITY_EMAIL_DOMAIN.toLowerCase(Locale.ROOT))) {
             etLoginEmail.setError("Please use your university email (" + UNIVERSITY_EMAIL_DOMAIN + ")");
             etLoginEmail.requestFocus();
             return;
         }
 
+        //make sure the password is not empty
         if (TextUtils.isEmpty(password)) {
             etLoginPassword.setError("Password is required");
             etLoginPassword.requestFocus();
             return;
         }
 
-        showLoading(true);
+        showLoading(true); //to prevent spamming
 
         mAuth.signInWithEmailAndPassword(email, password)
                 .addOnCompleteListener(this, task -> {
@@ -110,9 +114,9 @@ public class LoginActivity extends AppCompatActivity {
 
     private void navigateToDashboard() {
         Intent intent = new Intent(LoginActivity.this, DashboardActivity.class);
-        intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+        intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK); //throw away all the old screens (login)
         startActivity(intent);
-        finish();
+        finish(); //close the login screen
     }
 
     private void showLoading(boolean isLoading) {

@@ -61,7 +61,7 @@ public class ProfileActivity extends AppCompatActivity {
 
         String uid = currentUser.getUid();
 
-        // Load User details
+        //load the user details
         db.collection("users").document(uid)
                 .get()
                 .addOnSuccessListener(doc -> {
@@ -75,13 +75,13 @@ public class ProfileActivity extends AppCompatActivity {
 
                             if (user.getCreatedAt() != null) {
                                 SimpleDateFormat sdf = new SimpleDateFormat("MMM yyyy", Locale.getDefault());
-                                tvProfileMemberSince.setText("Member Since: " + sdf.format(user.getCreatedAt().toDate()));
+                                tvProfileMemberSince.setText("Member Since: " + sdf.format(user.getCreatedAt().toDate())); //took from the time stamp
                             }
                         }
                     }
                 });
 
-        // Load User Stats
+        //load the user Stats
         db.collection("items")
                 .whereEqualTo("userId", uid)
                 .get()
@@ -107,6 +107,7 @@ public class ProfileActivity extends AppCompatActivity {
 
     private void setupListeners() {
         btnProfileLogout.setOnClickListener(v -> {
+            //Login screen with old screens cleared, so back can't re-enter the account
             mAuth.signOut();
             Toast.makeText(ProfileActivity.this, "Logged out successfully", Toast.LENGTH_SHORT).show();
             Intent intent = new Intent(ProfileActivity.this, LoginActivity.class);

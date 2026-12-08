@@ -9,7 +9,7 @@ public class User {
     private String major;
     private Timestamp createdAt;
 
-    // Default constructor required for Firestore deserialization
+    //lets Firestore create a blank object and fill it when reading data, except the pw
     public User() {
     }
 
